@@ -18,7 +18,10 @@ Every application I ship gets deployed here first: DNS filtering, media serving,
 | CT 100 | LXC | Pi-hole | 192.168.1.60 | Network-wide DNS filtering / ad blocking |
 | CT 101 | LXC | Jellyfin | 192.168.1.61 | Media server |
 | CT 102 | LXC | Caddy | 192.168.1.62 | Reverse proxy + TLS termination |
+| VM 110 | KVM | Docker media stack | — | Retired media workload, preserved as backup + config reference |
 | VM 120 | KVM | Cheeseboard VTT | :3010 (via CT 102) | Full-stack app, public via DuckDNS + Caddy |
+| VM 130 | KVM | Windows Server (stopped) | — | Staged for AD/GPO practice |
+| VM 140 | KVM | Nextcloud | — | Self-hosted file sync/storage |
 | CT 200 | LXC | (archived app) | — | Held capacity for future projects |
 
 Network path for public traffic: DuckDNS -> Caddy (CT 102) -> VM 120.
@@ -40,4 +43,7 @@ Network path for public traffic: DuckDNS -> Caddy (CT 102) -> VM 120.
 
 - [ ] Windows Server VM: Active Directory, Group Policy, DNS/DHCP roles (enterprise homelab parity)
 - [ ] PowerShell automation tasks against the domain
-- [ ] Microsoft 365 dev tenant for identity/admin practice
+
+## Configs
+
+The `configs/` directory holds the real Proxmox definitions scraped from the live host (LXC container configs, VM configs, and the host network `interfaces` file). SSH keys and personally identifying strings have been redacted from these copies — the live server is untouched. It's here so the infrastructure story is verifiable, not just claimed.
